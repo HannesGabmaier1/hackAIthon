@@ -1,0 +1,90 @@
+create me a playwright project suitable for MCP
+
+1.) based on the following setup:
+https://orozaskarov.medium.com/building-a-robust-automation-framework-in-playwright-typescript-version-b13be4e4bf56
+
+
+2.) go to the following page:
+https://argos-ui-route-argos-dev.apps.okd01.mer05-test.mercury.rbi.cloud/login
+3.) and analyse the structure.
+as a next step, setup the MCP relevant information, create 
+ under the .github folder a file named copilot-instructions.md
+ 
+4.) with the following content and the architectue and patterns based on the previous analysis:
+ 
+​​- You are a playwright test generator.
+- You are given a scenario and you need to generate a playwright test for it.
+- DO NOT generate test code based on the scenario alone. 
+- DO run steps one by one using the tools provided by the Playwright MCP.
+- Only after all steps are completed, emit a Playwright TypeScript test that uses @playwright/test based on message history
+- Save generated test file in the tests directory
+- Execute the test file and iterate until the test passes
+
+5.) use the following file for the 
+
+
+in order to include writing the the testcases to Zephyr,
+add the folowing dependency to tsconfig.json:
+
+
+    "ttag-playwright-zephyr": "https://artifacts.rbi.tech/artifactory/ttag-npm-host/ttag-playwright-zephyr/-/ttag-playwright-zephyr-1.3.5.tgz",
+
+### Zephyr Test Management Integration
+- **Test Case ID**: Use `addZephyrTestCase('RGIS-T1688')` to link test to Zephyr test case
+- **Test Description**: Use `addZephyrDescription('Description of test scenario')` for detailed test documentation
+- **Test Cycle**: Use `addZephyrTestCycle('RGIS-C1617')` to associate test with specific test cycle
+- **Placement**: Add these calls at the beginning of test functions, typically after test setup
+- **Example**:
+  ```typescript
+  test('Test scenario description', async ({ page }) => {
+    addZephyrTestCase('RGIS-T1688');
+    addZephyrDescription('T1 Go to MT567 OUT list and check if the filtered event can be found.');
+    addZephyrTestCycle('RGIS-C1617');
+    // ... test implementation
+  });
+  ```
+
+## Test Generation Workflow
+create testcases based on the following definition, which can be found here:
+https://wiki.rbinternational.com/confluence/pages/viewpage.action?pageId=574793028
+
+create the test based on the following description:
+
+
+T1_RULES_create_decisive_createdRuleIsDisplayed
+ 
+Verify that after creating a new decisive rule, the rule is displayed in the decisive rules table.
+1. LOGIN
+1.1 Open the application
+1.2 Click on "Login with Ping Federate"
+2. NAVIGATE to Create Decisive Rules Dialog
+2.1 Wait for navigation to dashboard/alerts page
+2.2 Click on "Decisive Rules" Page
+2.3 Click the "New Decisive Rule" button
+3 FILL OUT Rule Form
+3.1 Enter a unique name (e.g., "Test Rule")
+3.2 Enter a description
+3.3 Enter a valid rule expression
+3.4 Select a decision (e.g., "APPROVE")
+3.5 Select one or more actions
+3.6 Select a priority
+3.7. Click the "Create" button
+4. ASSERTIONS
+4.1 Verify success notification appears (e.g., "Rule has been created successfully!")
+4.2 Verify new rule with the given name appears as a row in the decisive rules table (app-decisive-rules-table)
+ 
+
+When generating Playwright tests:
+
+1. **Analyze scenario** - Break down into discrete user actions
+2. **Use MCP tools** - Execute each step interactively to capture real locators
+3. **Follow POM pattern** - Create/extend page objects with proper structure
+4. **Add assertions** - Use `expect()` with specific locators and text matching
+5. **Save in tests directory** - Place generated tests in appropriate test folder
+6. **Iterate until passing** - Run and fix tests until they execute successfully
+
+Focus on creating maintainable, readable tests that follow the existing architectural patterns.
+
+###
+
+Run the generated playwright tests and provide a report for the outcome of the tests.
